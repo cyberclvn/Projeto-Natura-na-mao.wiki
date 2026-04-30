@@ -11,13 +11,13 @@ classDiagram
         -int limiteUnidades
         -boolean entregaRapida
         -boolean suporte24h
-        +buscarPlanos() List~Plano~
+        +buscarPlanos() 
     }
 
     class Produto {
         -String nome
         -String categoria
-        +buscarPorCategoria(String categoria) List~Produto~
+        +buscarPorCategoria(String categoria) 
     }
 
     class ItemCesta {
@@ -26,8 +26,8 @@ classDiagram
     }
 
     class CestaSemanal {
-        -List~ItemCesta~ itens
-        +adicionarItens(List~ItemCesta~ novosItens)
+        -itens
+        +adicionarItens(novosItens)
         +salvarEnderecoDeEntrega(Endereco endereco)
         +calcularTotalItens() int
     }
@@ -59,12 +59,12 @@ classDiagram
     class AssinaturaController {
         +enviarSMS(String celular)
         +validarSMS(String codigo) boolean
-        +buscarPlanos() List~Plano~
+        +buscarPlanos() 
         +criarAssinatura(int idPlano)
-        +buscarFrutas(int idPlano) List~Produto~
-        +buscarLegumes(int idPlano) List~Produto~
-        +buscarVerduras(int idPlano) List~Produto~
-        +adicionarItensCesta(List~ItemCesta~ itens)
+        +buscarFrutas(int idPlano) 
+        +buscarLegumes(int idPlano) 
+        +buscarVerduras(int idPlano) 
+        +adicionarItensCesta(itens)
         +confirmarCestaEEndereco(String cep, String rua, String num, String uf)
         +processarPagamento(Pagamento dadosCartao)
     }
