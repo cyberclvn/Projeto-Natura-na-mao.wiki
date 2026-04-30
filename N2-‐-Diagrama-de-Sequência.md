@@ -4,7 +4,7 @@ sequenceDiagram
     
     actor A as Assinante
     participant Tela as Sistema (UI)
-    participant Ctrl as Sistema (Controlador)
+    participant Ctrl as Sistema (Processamento)
     participant Pl as :Plano
     participant Ass as :Assinatura
     participant Pr as :Produto
