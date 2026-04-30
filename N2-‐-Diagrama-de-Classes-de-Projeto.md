@@ -56,7 +56,7 @@ classDiagram
     }
 
     %% Classe de Controle (Orquestrador)
-    class AssinaturaController {
+    class AssinaturaProcessamento {
         +enviarSMS(String celular)
         +validarSMS(String codigo) boolean
         +buscarPlanos() 
@@ -70,13 +70,13 @@ classDiagram
     }
 
     %% Relacionamentos
-    Assinatura "1" *-- "1" Plano : possui
-    Assinatura "1" *-- "1" CestaSemanal : contem
-    Assinatura "1" *-- "1" Pagamento : possui
-    Assinatura "1" o-- "1" Assinante : pertence a
-    CestaSemanal "1" *-- "1" Endereco : entregue em
-    CestaSemanal "1" *-- "*" ItemCesta : contem
-    ItemCesta "*" o-- "1" Produto : refere-se a
+    Assinatura "1" *-- "1" Plano 
+    Assinatura "1" *-- "1" CestaSemanal 
+    Assinatura "1" *-- "1" Pagamento 
+    Assinatura "1" o-- "1" Assinante 
+    CestaSemanal "1" *-- "1" Endereco 
+    CestaSemanal "1" *-- "*" ItemCesta 
+    ItemCesta "*" o-- "1" Produto 
     
-    AssinaturaController ..> Assinatura : controla / manipula
-    AssinaturaController ..> CestaSemanal : atualiza
+    AssinaturaProcessamento ..> Assinatura 
+    AssinaturaProcessamento ..> CestaSemanal 
